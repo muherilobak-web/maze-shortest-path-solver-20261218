@@ -128,24 +128,20 @@ def uni_b_cont(g,W,f,d,da):
                     g[nxt]=47; p=nxt; d+=1; continue
                 if cnt==0: return -1
                 f=[p]; break
-        nf=[]; ap=nf.append; d+=1
+        nf=[]; ap=nf.append; d+=1; total=da+d
         for p in f:
             q=p+1; v=g[q]
-            if v>44:
-                if v==46: g[q]=47; ap(q)
-                elif v==45: return da+d
+            if v==46: g[q]=47; ap(q)
+            elif v==45: return total
             q=p-1; v=g[q]
-            if v>44:
-                if v==46: g[q]=47; ap(q)
-                elif v==45: return da+d
+            if v==46: g[q]=47; ap(q)
+            elif v==45: return total
             q=p+W; v=g[q]
-            if v>44:
-                if v==46: g[q]=47; ap(q)
-                elif v==45: return da+d
+            if v==46: g[q]=47; ap(q)
+            elif v==45: return total
             q=p-W; v=g[q]
-            if v>44:
-                if v==46: g[q]=47; ap(q)
-                elif v==45: return da+d
+            if v==46: g[q]=47; ap(q)
+            elif v==45: return total
         f=nf
     return -1
 
