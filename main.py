@@ -259,7 +259,7 @@ def solve_maze(m,W,R,C,s,e):
     mult=1.30 if dens>0.33 else 1.08 if dens>0.25 else 1.0
     Lest=max(man,da+db)*mult
     Vest=min(open_est,3.0*Lest*Lest*(1.0-dens))
-    bit_cost=Lest*M*0.000000147 + M*0.0000038  # seconds approx: level + mask
+    bit_cost=Lest*M*0.000000190 + M*0.0000038  # seconds approx: level + mask
     uni_cost=Vest*0.000215 + M*0.0000043
     frontier_min=min(len(fa),len(fb))
     if len(fa)*4<da or len(fb)*4<db:
@@ -274,7 +274,7 @@ def solve_maze(m,W,R,C,s,e):
         if len(fa)<=len(fb):
             return uni_a_cont(gl,W,fa,da,db)
         return uni_b_cont(gl,W,fb,db,da)
-    if dens>=0.42:
+    if dens>=0.42 or (dens>=0.20 and N>=250000 and min(R,C)*4>=max(R,C)):
         return bidir_cont(gl,W,fa,fb,da,db)
     return uni_a_cont(gl,W,fa,da,db)
 
